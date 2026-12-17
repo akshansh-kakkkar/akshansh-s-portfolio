@@ -44,8 +44,16 @@ export function Portrait({
   framing?: Framing;
   editor?: boolean;
 }) {
+  // The silhouette is registered to this photo and crop only.
+  const matches = (crop: Crop) =>
+    crop.x === 100 && crop.y === 67 && crop.zoom === 123 &&
+    !crop.rotation && !crop.flipX && !crop.flipY;
+  const breakout = !editor &&
+    src.endsWith("/dbdbbcce-2ff6-4d29-9c10-9968cd3c2aa6.jpg") &&
+    matches(framing) && matches(framing.mobile ?? framing);
   return (
     <div
+      data-breakout={breakout || undefined}
       className="photo-transform"
       style={
         {

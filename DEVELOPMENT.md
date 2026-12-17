@@ -36,3 +36,4 @@ Remaining owner review
 - [ ] Verify hosted service credentials, real upload and email delivery before deploying.
 
 - [x] Store contact submissions in PostgreSQL for review in Inquiries without email delivery.
+- [x] Add a crop-specific hat overlap and reduced-motion-safe Polaroid lift.

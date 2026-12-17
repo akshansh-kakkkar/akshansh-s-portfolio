@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
-import { motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 export function Asset({ src, alt }: { src: string; alt: string }) {
   if (!src) return null;
   return src.includes("/video/upload/") ? (
@@ -22,13 +22,15 @@ export function Album({ photos, title }: { photos: string[]; title: string }) {
   if (!photos.length) return null;
   return (
     <div className="album">
-      <motion.div
-        key={photos[i]}
-        initial={reduce ? false : { opacity: 0, scale: 0.95, rotate: -2 }}
-        animate={{ opacity: 1, scale: 1, rotate: 0 }}
-      >
-        <Asset src={photos[i]} alt={title + " " + (i + 1)} />
-      </motion.div>
+      <AnimatePresence initial={false}>
+        <motion.div
+          key={photos[i]}
+          initial={reduce ? false : { opacity: 0, scale: 0.95, rotate: -2 }}
+          animate={{ opacity: 1, scale: 1, rotate: 0 }}
+        >
+          <Asset src={photos[i]} alt={title + " " + (i + 1)} />
+        </motion.div>
+      </AnimatePresence>
       {photos.length > 1 && (
         <div className="pager">
           <button

@@ -969,3 +969,51 @@ footer {
     filter: var(--phone-color);
   }
 }
+
+/* Follow the hat above the print, leaving the beach inside the frame. */
+.photo:has([data-breakout])::before {
+  left: -5%;
+  top: 0;
+  width: 29%;
+  transform: rotate(-24deg);
+  z-index: 2;
+}
+.photo:has([data-breakout]) .picture {
+  overflow: visible;
+  filter: drop-shadow(1px -3px 3px #2f211627);
+}
+.picture [data-breakout] {
+  overflow: visible;
+  clip-path: polygon(0 0,
+    29.24% 0.07%,
+    31.24% -5.71%,
+    32.08% -7.95%,
+    32.08% -10.36%,
+    32.91% -11.32%,
+    34.91% -11.96%,
+    38.42% -11.00%,
+    42.59% -8.27%,
+    48.93% -8.11%,
+    58.28% -10.68%,
+    68.29% -13.89%,
+    75.80% -15.49%,
+    78.64% -14.53%,
+    81.14% -11.96%,
+    83.31% -4.58%,
+    84.98% 0.07%,
+    100% 0, 100% 100%, 0 100%);
+}
+.picture [data-breakout] img {
+  translate: 0 -5%;
+}
+.scrap:has([data-breakout]) {
+  margin-block: 6% 1%;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .scrap:has([data-breakout]) {
+    transition: transform 480ms cubic-bezier(.22,1,.36,1);
+  }
+  .scrap:has([data-breakout]):hover {
+    transform: perspective(950px) rotateX(-5deg) rotateY(-4deg) rotateZ(-3deg) scale(1.045);
+  }
+}
